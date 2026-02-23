@@ -19,7 +19,7 @@ const SomPause = new Audio ('/sons/pause.mp3')
 const SomBeep = new Audio('/sons/beep.mp3')
 
 
-let tempoDecorridoEmSegundos = 1500
+let tempoDecorridoEmSegundos = 300
 let intervaloId = null
 
 musica.loop = true 
@@ -33,13 +33,13 @@ if (musica.paused){
 }
 })
 
-const duracaoFoco = 1500; 
+const duracaoFoco = 300; 
 const duracaoDescansoCurto = 300; 
 const duracaoDescansoLongo = 900; 
 
 
 focoBt.addEventListener('click', ()=>{
-    tempoDecorridoEmSegundos = 1500
+    tempoDecorridoEmSegundos = 30   
     alterarContexto('foco')
     focoBt.classList.add("active")
 })
@@ -82,8 +82,13 @@ function alterarContexto(contexto){
 }
 const contagemRegressiva = () => {
         if (tempoDecorridoEmSegundos <=0){
-           // SomBeep.play()
+          //  SomBeep.play()
             alert ('Tempo finalizado')
+            const focoAtivo = html.getAttribute('data-contexto') == 'foco'
+            if (focoAtivo){
+                const evento = new CustomEvent ('focoFinalizado')
+                document.dispatchEvent(evento)
+            }
             zerar()
             return
         }
